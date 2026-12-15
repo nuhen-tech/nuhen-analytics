@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUHEN Analytics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08182f;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 6%;border-bottom:1px solid #34445b}
+.brand{color:#e5bd69;font-size:26px;font-weight:bold;letter-spacing:4px}
+small{color:#a8b8ce}
+main{max-width:1150px;margin:auto;padding:45px 24px}
+h1{font-size:38px;margin-bottom:15px}
+h2{color:#e5bd69}
+p{color:#b6c4d8;line-height:1.7}
+.tag{display:inline-block;border:1px solid #b99a55;color:#e5bd69;padding:8px 14px;border-radius:20px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:30px 0}
+.card{background:#112640;border:1px solid #30435d;padding:24px;border-radius:12px}
+.card h3{color:#e5bd69;margin-top:0}
+label{display:block;color:#b6c4d8;font-size:14px;margin-bottom:8px}
+input{width:100%;padding:12px;background:#08182f;border:1px solid #40536e;border-radius:6px;color:white;font-size:18px}
+.result{font-size:32px;color:#6ee7a8;font-weight:bold}
+footer{text-align:center;padding:30px;color:#93a4bb;border-top:1px solid #34445b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">NUHEN</div>
+<small>BUSINESS INTELLIGENCE | ANALYTICS</small>
+</header>
+
+<main>
+<span class="tag">PROTÓTIPO EM DESENVOLVIMENTO</span>
+<h1>Inteligência de mercado para e-commerce</h1>
+<p>A NUHEN Analytics é uma solução de análise comercial desenvolvida para identificar oportunidades, comparar preços e avaliar a rentabilidade de produtos em marketplaces.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Pesquisa de mercado</h3>
+<p>Comparação de produtos e preços da concorrência.</p>
+</div>
+<div class="card">
+<h3>Análise de rentabilidade</h3>
+<p>Simulação de custos, comissões, fretes e margens.</p>
+</div>
+<div class="card">
+<h3>Inteligência comercial</h3>
+<p>Identificação de oportunidades para vendedores.</p>
+</div>
+</div>
+
+<h2>Calculadora de rentabilidade</h2>
+<p>Demonstração funcional com valores ilustrativos. Altere os campos para simular diferentes cenários.</p>
+
+<div class="grid">
+<div class="card">
+<label>Preço de venda (R$)</label>
+<input id="preco" type="number" min="0" step="0.01" value="95.68">
+</div>
+<div class="card">
+<label>Custo do produto (R$)</label>
+<input id="custo" type="number" min="0" step="0.01" value="47.84">
+</div>
+<div class="card">
+<label>Embalagem (R$)</label>
+<input id="embalagem" type="number" min="0" step="0.01" value="2">
+</div>
+<div class="card">
+<label>Frete (R$)</label>
+<input id="frete" type="number" min="0" step="0.01" value="17.85">
+</div>
+<div class="card">
+<label>Comissão (%)</label>
+<input id="comissao" type="number" min="0" max="100" step="0.1" value="12.5">
+</div>
+<div class="card">
+<label>Impostos estimados (%)</label>
+<input id="impostos" type="number" min="0" max="100" step="0.1" value="0">
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<label>Resultado estimado por venda</label>
+<div class="result" id="lucro"></div>
+</div>
+<div class="card">
+<label>Margem estimada</label>
+<div class="result" id="margem"></div>
+</div>
+</div>
+
+<h2>Integração com marketplaces</h2>
+<p>A integração com a API oficial do Mercado Livre está em fase de desenvolvimento e depende das permissões concedidas pela plataforma. Esta demonstração não consulta dados em tempo real, não publica anúncios e não realiza transações.</p>
+</main>
+
+<footer>
+NUHEN Analytics — Tecnologia e Inteligência de Mercado
+</footer>
+
+<script>
+function calcular(){
+const n=id=>Number(document.getElementById(id).value)||0;
+const preco=n('preco');
+const lucro=preco-n('custo')-n('embalagem')-n('frete')-preco*(n('comissao')+n('impostos'))/100;
+const margem=preco>0?lucro/preco*100:0;
+document.getElementById('lucro').textContent=lucro.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('margem').textContent=margem.toFixed(2).replace('.',',')+'%';
+for(const id of ['lucro','margem']){
+document.getElementById(id).style.color=lucro>=0?'#6ee7a8':'#ff7777';
+}
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcular));
+calcular();
+</script>
+</body>
+</html>
